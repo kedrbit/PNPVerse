@@ -19,7 +19,7 @@ supply. When it runs out, you meet again.
 
 | | Pair: seal | Group: signature | Message |
 |---|---|---|---|
-| A forgery by an outsider succeeds with probability at most | (L + 1) / (2^127 − 1) per attempt | 2^-64 | (L + 1) / (2^127 − 1) per attempt |
+| A forgery by an outsider succeeds with probability at most | (L + 1) / (2^127 − 2) per attempt | 2^-64 | (L + 1) / (2^127 − 1) per attempt |
 | A forgery by other members succeeds with probability at most | (the other person could make it) | 2^-64, if at most ω members collude | (the other person could make it) |
 | Contents secret | (not encrypted) | (not encrypted) | yes: perfect secrecy (one-time pad) |
 | The recipient can prove it to others | **no**: deniable | yes, to the group's members | only if signed |
