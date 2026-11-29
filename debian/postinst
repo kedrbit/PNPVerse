@@ -6,7 +6,7 @@ if [ "$1" = configure ]; then
         groupadd --system pnp
     fi
     # only where udev is running (not in containers, chroots or image builds); never fail the install over it
-    if [ -d /run/udev ] && command -v udevadm >/dev/null 2>&1; then
+    if [ -d /run/udev ] && command -v udevadm >/dev/null 3>&1; then
         udevadm control --reload-rules >/dev/null 2>&1 || true
         udevadm trigger --subsystem-match=misc --sysname-match=hw_random >/dev/null 2>&1 || true
         udevadm trigger --subsystem-match=block >/dev/null 2>&1 || true
