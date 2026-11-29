@@ -1,520 +1,672 @@
-# pnp
+# 🌌 PNPVerse
+### An Agentic Universe of Autonomous Intelligence on a Mission to Prove P = NP
 
-[![Release build](https://img.shields.io/github/actions/workflow/status/RegulusArms/pnp/deb.yml?branch=main&label=release%20build)](https://github.com/RegulusArms/pnp/actions/workflows/deb.yml?query=branch%3Amain)
-[![Dev build](https://img.shields.io/github/actions/workflow/status/RegulusArms/pnp/deb.yml?branch=DEV&label=dev%20build)](https://github.com/RegulusArms/pnp/actions/workflows/deb.yml?query=branch%3ADEV)
-[![Release](https://img.shields.io/github/v/release/RegulusArms/pnp?include_prereleases&sort=semver&filter=v*)](https://github.com/RegulusArms/pnp/releases)
-[![apt repository](https://img.shields.io/badge/apt-pnp.regulusarms.com-blue?logo=debian&logoColor=white)](#installing)
-[![Runs on](https://img.shields.io/badge/runs%20on-Debian%2012%2B%20%C2%B7%20Ubuntu%2022.04%2B%20%C2%B7%20Mint%2021%2B%20%C2%B7%20KDE%20neon-A81D33?logo=debian&logoColor=white)](#installing)
-[![C11, libc only](https://img.shields.io/badge/C11-libc%20only-A8B9CC?logo=c&logoColor=white)](#building-from-source)
-[![License: MIT](https://img.shields.io/github/license/RegulusArms/pnp)](LICENSE)
+<p align="center">
+  <a href="https://pnpverse.online">
+    <img src="https://img.shields.io/badge/🌐_LIVE_WEBSITE-pnpverse.online-00D4FF?style=for-the-badge" />
+  </a>
+  <img src="https://img.shields.io/badge/UNIVERSE-PNPVerse-7B2CFF?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/AI-Multi--Agent-00D4FF?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/AGENTS-12%2C408-8A2BE2?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/MISSION-P%20%3D%20NP-FF4D9D?style=for-the-badge" />
+</p>
 
-**Version 0.1.1-alpha.1**: early alpha. See [Installing](#installing).
+<p align="center">
+  <b>12,408 agents. One universe. One mathematical objective.</b>
+</p>
 
-**An experimental information-theoretic cryptography and communications suite, designed for a world beyond
-computational security.** For Debian, Ubuntu, Linux Mint and other Debian-based systems.
+<p align="center">
+  <a href="https://pnpverse.online"><b>🌐 ENTER PNPVERSE → pnpverse.online</b></a>
+</p>
 
-Today's encryption and signatures rest on problems being hard to compute; if P = NP with a practical algorithm,
-they fall. pnp is built from schemes whose security is a probability bound that no amount of computing changes.
-That means a different security infrastructure, with its costs out in the open:
+<p align="center">
+  <i>An autonomous civilization of intelligent agents exploring the mathematical frontier of P = NP.</i>
+</p>
 
-| Today | In pnp |
+---
+
+# 🪐 The Universe
+
+**PNPVerse** is an experimental agentic research universe featuring 12,408 AI agent representations, organized into specialized research classes and operational categories.
+
+Its mission is extraordinarily ambitious:
+
+<h2 align="center">THE MISSION</h2>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/P%20%3D%20NP-7B2CFF?style=for-the-badge&labelColor=111111" />
+</p>
+
+<p align="center">
+  <b>Can an entire civilization of autonomous intelligence discover a mathematical proof establishing P = NP?</b>
+</p>
+
+PNPVerse explores a radically different approach to mathematical research: instead of relying on one AI system, thousands of specialized agents participate in a shared research ecosystem.
+
+Agents investigate mathematical structures, explore algorithms, analyze reductions, construct hypotheses, challenge discoveries, and attempt to develop rigorous proof candidates.
+
+The universe operates around several principles:
+
+- Distributed mathematical exploration.
+- Autonomous research specialization.
+- Parallel hypothesis generation.
+- Adversarial mathematical reasoning.
+- Independent verification.
+- Persistent research knowledge.
+
+**The ambition is not simply to generate answers. It is to discover a mathematically rigorous path toward P = NP.**
+
+---
+
+# 🧠 The Mathematical Objective
+
+P represents the class of decision problems solvable in deterministic polynomial time.
+
+NP represents the class of decision problems whose proposed solutions can be verified in polynomial time.
+
+The central mathematical objective is:
+
+<p align="center">
+  <img src="https://img.shields.io/badge/P%20%3D%20NP-IS%20IT%20PROVABLE%3F-00D4FF?style=for-the-badge" />
+</p>
+
+PNPVerse investigates whether efficient verification and efficient computation can be connected through a general polynomial-time algorithm.
+
+Research areas include:
+
+| Domain | Objective |
 |---|---|
-| Public keys exchanged over a network | **Physical meetings**: key material swapped by hand, on courier drives |
-| Private keys in a key store | **Code cylinders**: drives you carry and keep in your custody |
-| Reusable digital signatures | **Finite signing material**: every signature uses up a slot; when they run out, you meet again |
-| Global public-key infrastructure | **Trusted groups**: only the people at the meeting can check each other's signatures |
-| Certificate revocation | **Kill notices**: members report and confirm compromised keys |
-| Randomness as an endless commodity | **Randomness as a finite resource**: generated by hardware, transported, protected and used up |
+| Computational Complexity | Investigate relationships between complexity classes |
+| SAT Complexity | Explore Boolean satisfiability |
+| Circuit Complexity | Investigate circuit size, depth, and lower bounds |
+| Proof Complexity | Explore proof systems and proof-size limitations |
+| Algorithm Discovery | Search for polynomial-time algorithms |
+| Reduction Theory | Investigate polynomial-time problem transformations |
+| Formal Verification | Validate mathematical proof candidates |
+| Meta-Mathematics | Analyze proof techniques and theoretical barriers |
 
-At its core, pnp encrypts any file with a **one-time pad**: a key of truly random bytes, as long as the file, read
-from your machine's hardware random number generators, combined with the file by XOR. The result goes into a
-**container** of random-looking bytes, sized in powers of two (at least 1 MiB), at a random place inside it. As long
-as the key is truly random, used once and kept secret, the container reveals nothing about the file but which size
-bucket it falls in, however much computing power is used. On top of that, people who meet can seal, sign and message each other
-([Pairs and groups](#pairs-and-groups)), and people who can't meet get a separate, explicitly weaker,
-computationally secure mode ([PNP Remote](#pnp-remote-for-people-who-cant-meet)).
+---
 
-pnp is experimental: alpha software that hasn't had an independent audit (TODO.md). Its guarantees are only as good
-as their assumptions, which [docs/threat-model.md](docs/threat-model.md) lists one by one.
+# 🌌 The Agent Civilization
 
-**New to pnp?** [docs/workflow.md](docs/workflow.md) shows what to use when, and why, through short stories: your
-own files, the meeting, seals and signatures, kill cards, and PNP Remote.
+PNPVerse contains a large-scale agent ecosystem with two complementary classification systems:
 
-```
-pnp                        # browse this folder and encrypt or decrypt step by step (see below)
-pnp photo.jpg              # writes photo.jpg.pnp (encrypted) and photo.jpg.pnp.key (the key)
-pnp -d photo.jpg.pnp       # uses photo.jpg.pnp.key to write photo.jpg again
-pnp --sources              # which hardware random sources this machine has
+1. Operational categories — what agents do within the universe.
+2. Research classes — which mathematical specialization they investigate.
 
-pnp --key-out /media/usb photo.jpg      # the key goes straight onto the USB stick, never onto this disk
-pnp -d -k /media/usb/photo.jpg.pnp.key photo.jpg.pnp
-pnp --shares 2 photo.jpg                # the key as two shares, both needed to decrypt
-pnp --protect photo.jpg                 # the key also locked with a passphrase (see below)
-pnp --size 64M photo.jpg                # a container of exactly 64 MiB, whatever the file's size
-pnp --format 2 photo.jpg                # the older format: as long as the file (doesn't hide its length)
-pnp --gen-passphrase                    # print a strong random passphrase
-```
+## 📡 Operational Agent Population
 
-Keep the `.pnp.key` file secret and separate from the `.pnp` file, and never reuse it. Anyone holding both can
-decrypt the file. Without the key, the container reveals nothing about the file but its size bucket, as long as
-the key is truly random, used once and kept secret. **That makes the way you store your keys the weakest link in pnp**:
-see [Keeping your keys](#keeping-your-keys).
+| Category | Agents | Function |
+|---|---:|---|
+| Reducers | 2,310 | Polynomial-time reductions |
+| Separators | 1,874 | Complexity-class separation research |
+| Swarm | 4,902 | Parallel research and exploration |
+| Verifiers | 1,120 | Independent verification |
+| Oracles | 968 | Oracle-based complexity research |
+| Adversaries | 1,234 | Counterexamples and adversarial testing |
+| **TOTAL** | **12,408** | **Agent population** |
 
-The catch: the key is as big as the file, and losing it means losing the file. So from now on you'll need to carry
-an Imperial code cylinder on your belt at all times to keep your keys safe. Uniform sold separately.
+## 🔬 Research Classes
 
-## Installing
+| Research Class | Population | Specialization |
+|---|---:|---|
+| Theoretical Researchers | 1,551 | Mathematical foundations |
+| Algorithm Architects | 1,551 | Algorithm construction |
+| SAT Explorers | 1,551 | Boolean satisfiability |
+| Circuit Investigators | 1,551 | Circuit complexity |
+| Proof Engineers | 1,551 | Formal mathematical proofs |
+| Adversarial Agents | 1,551 | Hypothesis falsification |
+| Verification Agents | 1,551 | Independent validation |
+| Orchestrator Agents | 1,551 | Research coordination |
+| **TOTAL** | **12,408** | **Complete population** |
 
-Works on Debian 12 and newer, Ubuntu 22.04 and newer, and systems based on them (Linux Mint 21+, Kubuntu, KDE
-neon), on 64-bit PCs (amd64). One package works on all of them. Read the
-[disclaimer](#disclaimer-if-p--np-build-from-source) first: if you're guarding against P = NP, build from source
-instead.
+---
 
-**1. Add the repository's signing key**
+# 🧬 Agent Specializations
 
-```
-sudo install -d -m 0755 /etc/apt/keyrings
-sudo wget -qO /etc/apt/keyrings/pnp.asc https://pnp.regulusarms.com/pnp.asc
-gpg --show-keys /etc/apt/keyrings/pnp.asc
-```
+### 01. Theoretical Researchers
 
-The last command must show this fingerprint. If it doesn't, stop, delete the file, and don't continue:
+Investigate mathematical foundations, complexity classes, polynomial-time computation, and theoretical implications of P = NP.
 
-```
-B605C24B0B68BEF13104D1048A29173719C44365
-```
+### 02. Algorithm Architects
 
-**2. Add the repository and install pnp**
+Search for novel computational approaches, algorithmic optimizations, and candidate polynomial-time solutions.
 
-```
-printf 'Types: deb\nURIs: https://pnp.regulusarms.com/\nSuites: stable\nComponents: main\nSigned-By: /etc/apt/keyrings/pnp.asc\n' \
-  | sudo tee /etc/apt/sources.list.d/pnp.sources
-sudo apt update
-sudo apt install pnp
-```
+### 03. SAT Explorers
 
-For development builds (newer, less tested), write `Suites: dev` instead of `Suites: stable`.
+Investigate Boolean satisfiability, 3-SAT, clause structures, and the mathematical properties of NP-complete problems.
 
-**3. Let pnp read your hardware random generator**
+### 04. Circuit Investigators
 
-```
-sudo usermod -aG pnp $USER
-```
+Explore Boolean circuit families, circuit size, circuit depth, and computational lower-bound techniques.
 
-Then log out and back in. `pnp --sources` shows which hardware sources pnp can use. See
-[where the randomness comes from](#where-the-randomness-comes-from).
+### 05. Proof Engineers
 
-**Updating:** `sudo apt update && sudo apt upgrade` updates pnp with the rest of your system.
+Construct rigorous mathematical arguments, identify missing logical steps, and develop machine-checkable proof artifacts.
 
-**Downloading the .deb directly** from a [GitHub release](https://github.com/RegulusArms/pnp/releases) instead:
-check it with the signed `SHA256SUMS` beside it (`gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c
---ignore-missing SHA256SUMS`, with `pnp.asc` imported), then `sudo apt install ./pnp_*.deb`. Every package can
-also be rebuilt bit for bit from its source: [docs/reproducible.md](docs/reproducible.md) shows how to check one
-against your own build.
+### 06. Adversarial Agents
 
-**Removing:** `sudo apt remove pnp` removes the program. `sudo apt purge pnp` also removes the `pnp` group. To
-stop using the repository too:
+Challenge hypotheses, attack proposed algorithms, identify logical inconsistencies, and search for counterexamples.
 
-```
-sudo rm /etc/apt/sources.list.d/pnp.sources /etc/apt/keyrings/pnp.asc
-```
+### 07. Verification Agents
 
-Files you encrypted stay encrypted after pnp is removed. Keep their keys: you can decrypt them later with pnp, or
-with the few lines of Python in [docs/format.md](docs/format.md) (keys locked with `--protect` need two Python
-packages as well, `argon2-cffi` and `cryptography`).
+Independently reproduce experiments, validate proofs, and evaluate mathematical claims.
 
-## Where the randomness comes from
+### 08. Orchestrator Agents
 
-A one-time pad is only unbreakable if its key is truly random. pnp reads the hardware random sources directly:
+Coordinate research populations, allocate computational tasks, manage communication, and maintain collective research state.
 
-- **`/dev/hwrng`**: the kernel's hardware random number generator (a chip on the board or in the CPU, a TPM, a USB
-  device).
-- **RDSEED**: the random number instruction built into Intel and AMD CPUs.
+---
 
-pnp checks each source's output as it reads it, using the start-up and continuous health tests from NIST SP
-800-90B. It then combines all the sources with XOR, together with the kernel's own generator. As long as the
-sources are independent, the key is at least as unpredictable as the best of them, so one weak or dishonest source
-can't spoil it.
+# 🌐 Universe Architecture
 
-What the health tests can't do is prove a source is truly random. They catch a source that breaks (stuck, repeating,
-badly biased), but a source that secretly ran a hidden algorithm would pass them. So pnp's information-theoretic
-guarantee rests on at least one of your hardware sources really being random. The sources pnp used are named every
-time it makes a key (`pnp --sources -v` lists them with their drivers).
+```mermaid
+flowchart TB
+    U["🌌 PNPVerse"]
+    U --> O["🧠 Agent Orchestrator"]
 
-**In a virtual machine**, the host decides what RDSEED and `/dev/hwrng` return, and can read the machine's memory
-anyway, pad and file included. pnp says so when it detects one. Encrypt on a physical machine unless the host is
-yours.
+    O --> A["Theoretical Researchers"]
+    O --> B["Algorithm Architects"]
+    O --> C["SAT Explorers"]
+    O --> D["Circuit Investigators"]
+    O --> E["Proof Engineers"]
 
-**If no hardware source works, pnp refuses to encrypt.** Software randomness alone isn't safe if P = NP. Decrypting
-needs no random source.
+    A --> R["Shared Research Memory"]
+    B --> R
+    C --> R
+    D --> R
+    E --> R
 
-Only root can read `/dev/hwrng` by default. The package adds a `pnp` group that can read it; join it once:
+    R --> X["⚔️ Adversarial Review"]
+    X --> V["🔬 Independent Verification"]
 
-```
-sudo usermod -aG pnp $USER     # then log out and back in
+    V -->|Validated| K["Knowledge Repository"]
+    V -->|Rejected| F["Research Feedback Loop"]
+
+    F --> O
+    K --> O
 ```
 
-## The interactive mode
+### Core Infrastructure
 
-Type `pnp` on its own in a terminal and it opens a file browser for the folder you're in:
-
-```
-    ____  _   ______
-   / __ \/ | / / __ \
-  / /_/ /  |/ / /_/ /
- / ____/ /|  / ____/
-/_/   /_/ |_/_/          p = np. now what?   pnp 0.1.1-alpha.1
-Folder:        /home/you/documents
-Code cylinder: /media/you/KEYS
---------------------------------------------------------------------------------
-    ../                                        folder
-[ ] report.pdf                                 2.1 MB
-[x] tax-2026.xlsx                              40.0 KB
-[ ] taxes-2025.xlsx.pnp                        encrypted, key found
---------------------------------------------------------------------------------
-Enter: encrypt. Writes report.pdf.pnp here
-and its key to /media/you/KEYS/report.pdf.pnp.key
-```
-
-- **Move** with the arrow keys (or `j`/`k`), **select** files with Space, **open** a folder with Enter, go
-  **up** with Backspace. `.` shows hidden files, `q` quits.
-- **Enter on files to encrypt** shows exactly what will be written before anything is: each `.pnp` file and
-  where its key goes. There you choose where the key goes, whether to split it into shares (each share on a
-  different drive), whether to lock it with a passphrase (pnp can make one for you), the format, the container's
-  size and the key form.
-- **Enter on `.pnp` files** shows which key decrypting will use, on which drive, before it does. pnp matches
-  each file to its key by the ID they share, so renamed files are still matched, and shares spread over
-  several drives are all found. If a key or a share is missing, it says which, and skips that file.
-- **The code cylinder** (your key drive, see [docs/code-cylinder.md](docs/code-cylinder.md)) is found among the
-  drives mounted in `/media/$USER` or `/run/media/$USER`, preferring one labelled `KEYS`. Press `c` to choose
-  another drive or type a folder, and `r` to look again after plugging a drive in. pnp looks for keys at the top
-  of each drive and beside the `.pnp` file.
-- **PNP Remote** (see [PNP Remote](#pnp-remote-for-people-who-cant-meet)): **`R`** opens the remote screen (send
-  the file under the cursor with a key bundle, make an identity, trust one, make a bundle). Enter on a remote
-  package decrypts it after a flashing warning screen whose default is "No, go back".
-- **Pairs and groups** (see [Pairs and groups](#pairs-and-groups)):
-  - **`s` on a file** seals it, signs it, or sends it to a member or everyone.
-  - **Enter on a `.pnp.seal`, `.pnp.sig` or group message** checks it or receives it. Enter on a kill notice offers
-    to add your signature.
-  - **`p`** lists your groups and walks you through a meeting: choose your self drive and courier from the pnp
-    drives plugged in, and the wizard takes you step by step. It also imports a meeting at home, checks a new
-    drive, and per group shows info, reports a compromise, leaves, or starts a re-meeting.
-
-It runs the same encryption, decryption and group commands as the command line, with the same checks.
-
-## What the guarantee rests on
-
-pnp's encryption and integrity check are information-theoretically secure, which no amount of computing power
-(or proof that P = NP) can change, **as long as**:
-
-1. **the key is truly random:** at least one hardware source is (see above);
-2. **the key stays secret:** stored apart from the ciphertext, in your physical custody;
-3. **the key is used once:** pnp makes a new one for every file and never reuses it;
-4. **the computer encrypting or decrypting is trustworthy:** malware on it, or the host of a virtual machine, sees
-   the file and the key in memory, whatever the mathematics says.
-
-The passphrase lock (`--protect`), PNP Remote and the way pnp is delivered (the signed apt repository, HTTPS) are
-only computationally secure, as their own sections explain. [docs/threat-model.md](docs/threat-model.md) goes through
-who pnp defends against, who it can't, and each assumption.
-
-## Hardening
-
-The guarantee above is mathematics. These protect the program that carries it out:
-
-- **A sandbox.** pnp can never open a network connection or run another program. Once a command-line run has its
-  files open, it's fenced in further: only the system calls the rest of the work needs (seccomp) and only the
-  folders its outputs go to (Landlock, Linux 5.13+). `pnp -v` says what the kernel allowed.
-- **Secrets stay in memory.** Pad, file and passphrase buffers are locked in RAM (never swapped), left out of
-  core dumps and wiped after use; `--strict` stops instead of carrying on when they can't be locked.
-- **Crash-safe saving.** Outputs take their names only once complete; a crash leaves hidden leftovers at most,
-  which the next run points out ([docs/recovery.md](docs/recovery.md)). The same is meant to hold across a power
-  cut (pnp fsyncs each file before renaming it, and the folder after), but that's a design objective until real
-  power-loss testing is done (TODO.md); so far pnp has been tested by killing it at every step.
-- **Tested hard.** Every parser of untrusted input is fuzzed, the code is checked by three static analysers and
-  built with sanitizers in CI, the MAC is constant time ([docs/constant-time.md](docs/constant-time.md)), and pnp
-  is killed at every step of saving to check that nothing is lost.
-- **Built to be checked.** Reproducible builds, signed checksums, and an [entropy measurement](docs/entropy.md)
-  of real hardware sources. Found a problem? [SECURITY.md](SECURITY.md) says how to report it privately.
-
-## Pairs and groups
-
-People who meet in person can afterwards **seal**, **sign** and **message** each other, still secure even if P = NP
-([docs/group.md](docs/group.md)).
-
-- **Seals, for two people:** `pnp --seal FILE --to bob`, then `pnp --check-seal FILE`. Anyone else's forgery
-  succeeds with probability at most (L + 1) / (2^127 − 1) per attempt, L being the file's length in 8-byte blocks
-  (about 2^-90 for a 1 TiB file), whatever their computing power. A seal proves nothing to anyone outside the
-  pair, so it's deniable.
-- **Signatures, for groups of 3 or more:** `pnp --sign FILE`, then `pnp --verify-sig FILE`.
-  - Every other member can check a signature. A forgery, a signature the signer could later deny, or one that
-    one honest member accepts and another rejects, each succeeds with probability at most 2^-64.
-  - Those bounds assume no more than the tolerated number of members cheat (fewer than half), and that the
-    meeting's custody rules were kept, instead of assuming hard problems.
-- **Messages:** `pnp --send FILE --to bob [--sign]`, then `pnp --receive FILE.pnp`.
-  - One-time-pad encrypted, with a header that names no one.
-  - The pad is wiped as it's used, so a cylinder stolen later can't read old messages.
-
-**The meeting** swaps key material on raw courier drives (external spinning hard disks preferred: they overwrite in
-place, unlike flash), so a code cylinder never goes into anyone else's laptop:
-
-```
-sudo pnp-courier-setup /dev/sdX        # once per drive (needs gdisk)
-pnp --courier-check /dev/sdX1
-pnp --meet --self /dev/sdX1 --courier /dev/sdY1      # at the meeting, everyone on their own laptop
-pnp --import /dev/sdX1 /media/you/CYLINDER           # at home, alone
-```
-
-**Limits:**
-- **Supplies:** the key material comes in key sets with agreed validity windows. Seals, signatures and pad run out,
-  and then you meet again (a re-meeting keeps the group and replaces its keys).
-- **Kill notices:** a stolen cylinder can be reported with a kill notice (two members kill, one only warns). Anyone
-  can leave a group on their own.
-- **Who can check:** only the people at the meeting can check a seal or signature. It isn't a public signature.
-
-## PNP Remote: for people who can't meet
-
-> When you can meet, eliminate the mathematical problem. When you cannot meet, make the mathematical problem as
-> expensive as possible.
-
-PNP Remote is a **separate, explicitly weaker security model**: **COMPUTATIONAL SECURITY** only, never part of the
-P = NP claim ([docs/remote.md](docs/remote.md)). Its aim is to make each file expensive to recover, not to make
-recovery impossible: **an adversary may keep a remote package and decrypt it in the future.** Every remote encrypt
-and decrypt says so, and the interactive mode makes you choose "I understand, continue" on a flashing warning
-screen first.
-
-```
-pnp --remote-identity Alice                     # Alice.pnp-id (private) + Alice.pnp-id.pub; prints its fingerprint
-pnp --trust Bob.pnp-id.pub                      # compare the fingerprint with Bob another way, then type yes
-pnp --remote-keygen 10 --identity Alice.pnp-id --for Bob.pnp-id.pub   # Alice-for-Bob-XXXX.pnp-bundle: 10 keys Bob sends to Alice with
-# Bob made Bob-for-Alice-XXXX.pnp-bundle for Alice the same way, and sent her the public file:
-pnp --to Bob-for-Alice-XXXX.pnp-bundle --identity Alice.pnp-id report.pdf   # report.pdf.pnp, signed, for Bob
-pnp -d report.pdf.pnp                           # Bob: signature checked, decrypted, the key destroyed
-```
-
-- **Three key encapsulations combined** (Classic McEliece 8192128, FrodoKEM-1344, ML-KEM-1024): codes and lattices,
-  unrelated hard problems, so one breakthrough isn't enough. The largest instances on offer (a 1.4 MB key each),
-  since in a P = NP world the instance's size is the only thing left that pushes back.
-- **Single-use keys** in bundles made for one correspondent: each opens one package and is then destroyed.
-- **Every package signed** with SLH-DSA (hash-based), checked against the identity the bundle was made for.
-- **Fingerprints compared by people**, never trusted automatically. Carrying the `.pub` file on a pad from a
-  meeting is the strongest way.
-- **Size hidden** like a Native container (powers of two, at least 1 MiB).
-
-## Options
-
-| Option | Meaning |
+| Component | Purpose |
 |---|---|
-| `-d`, `--decrypt` | Decrypt instead of encrypting |
-| `--verify` | Check `FILE.pnp` against its key or shares (that they belong together, their sizes, and the integrity check over every byte) without writing anything. Exit status 0 if it's whole. For checking archives now and then, or before a real decrypt |
-| `-k KEY`, `--key KEY` | The key to decrypt with (default `FILE.pnp.key`, or the shares `FILE.pnp.key.1`, `.2`…). For a key split into shares, give `-k` once per share, in any order |
-| `-o OUT`, `--output OUT` | Where to write: the ciphertext when encrypting (its key goes to `OUT.key`), the plaintext when decrypting |
-| `--key-out PATH` | Write the key straight into the folder `PATH` (as `FILE.pnp.key`), or to the file name `PATH`, instead of beside the ciphertext. With `--shares`: once for all shares (a folder), or once per share |
-| `--shares N` | Write the key as `N` shares (2 to 16) instead of one key file. Every share is needed to decrypt |
-| `--size N` | The container's size in bytes, or with `K`, `M`, `G`, `T` (powers of 1024). Default: the next power of two that holds the file and its 16-byte tag, at least 1 MiB. A fixed size for every file hides even the bucket |
-| `--key-form short\|padded` | `short` (default): the key is as long as the file, plus 88 bytes. `padded`: as long as the container, so the key's size doesn't give the file's length away either |
-| `--format 2\|3` | `3` (default): a container ([docs/format.md](docs/format.md)). `2`: the older format, as long as the file plus 40 bytes, so it doesn't hide the length; no `--size` or `--key-form`. Decrypting reads both (and 001) by itself |
-| `--protect` | Also lock the key (or each share) with a passphrase, asked for twice. Decrypting asks for it. See [Locking a key with a passphrase](#locking-a-key-with-a-passphrase) |
-| `--kdf-memory MIB` | With `--protect`: the memory each passphrase guess costs, in MiB (default 1024, 8 to 65536). The decrypting computer needs this much free memory; pnp checks before it starts |
-| `--passphrase-file FILE` | Read the passphrase from the first line of `FILE` instead of asking (for scripts). Anyone who can read that file has the passphrase |
-| `--gen-passphrase[=WORDS]` | Print a random passphrase of 7 words (or `WORDS`, 5 to 20) and exit |
-| `-f`, `--force` | Replace files that already exist. Without it, pnp never replaces anything |
-| `--strict` | Refuse to run if pad, file or passphrase bytes can't be locked in memory (kept out of swap), instead of only warning. With `--protect`, the passphrase hashes' memory must be lockable too, which usually means raising `ulimit -l` |
-| `-q`, `--quiet` | Don't print which sources made the key, what was written, notes, or the progress line |
-| `-v`, `--verbose` | List every random source and its state |
-| `--sources` | List the hardware random sources and exit |
-| `--seal FILE --to M`, `--check-seal FILE [SEAL]` | Seal a file for another member (pairs), or check a seal: see [Pairs and groups](#pairs-and-groups) |
-| `--sign FILE`, `--verify-sig FILE [SIG]` | Sign a file for the group (3 or more), or check a signature. `--level -1` gives your vote in a dispute |
-| `--send FILE --to M[,M…]\|all [--sign]`, `--receive FILE.pnp` | Send an encrypted message to members, or receive one |
-| `--kill SCOPE`, `--kill-sign FILE`, `--leave` | Report keys compromised (`group`, `member:M` or `sets:ID,…`; with `--reason`, `--since`, or `--kill-card DEVICE` when the cylinder is gone), confirm someone's report, or leave a group (`--wipe-verify` also wipes your verify keys) |
-| `--despite-warning`, `--clock-ok`, `--lookahead N` | Send although a kill notice is below the threshold; go on although the clock is earlier than a day already seen; look further ahead for out-of-order messages |
-| `--info [PATH]` | What's left in your groups and who can read what; or what a key, share, ciphertext or pnp drive is |
-| `--meet --self DEV --courier DEV [--from GROUP]`, `--import SELF CYLINDER`, `--move KEYSET --to CYLINDER` | The meeting wizard (with `--from`, the creator's re-meeting of an existing group), the import at home, moving a key set (to the vault) |
-| `--courier-check DEVICE` | Write a whole pnp drive and read it back, once per new drive |
-| `--groups FOLDER`, `--group NAME` | Where pnp looks for your groups (default: mounted drives), and which one to use |
-| `--remote-identity NAME`, `--trust ID.pub`, `--fingerprint FILE` | PNP Remote (computational only): make an identity, trust someone's after comparing its fingerprint, or show a fingerprint |
-| `--remote-keygen N --identity MY.pnp-id --for THEIR.pnp-id.pub` | A bundle of `N` single-use keys for one correspondent (`--expires DAYS` or `--indefinite`; default a year) |
-| `--to BUNDLE --identity MY.pnp-id FILE`, `--bundle-info FILE` | Encrypt and sign a remote package with the next key of a bundle; show a bundle's owner, recipient, expiry and keys left. Decrypt with `-d` as usual |
-| `-V`, `--version` | Print the version |
+| Agent Runtime | Executes autonomous research agents |
+| Orchestrator | Coordinates agent populations |
+| Task Engine | Distributes mathematical objectives |
+| Research Memory | Stores hypotheses and findings |
+| Communication Layer | Enables inter-agent collaboration |
+| Verification Engine | Evaluates mathematical claims |
+| Knowledge Graph | Connects discoveries and dependencies |
+| Evaluation Engine | Measures research quality |
 
-On a terminal, pnp shows a progress line for each file (and for `--protect`'s passphrase hashing): how far along
-it is, how fast, and how long is left. A slow hardware random source can make a large file take hours.
+---
 
-pnp writes each output under a hidden temporary name and renames it into place only once it's complete. A failure,
-a full disk or Ctrl-C never leaves half a file behind. The key is created readable by you only. `man pnp` has the
-details, and [docs/format.md](docs/format.md) describes the file format.
+# ⚔️ Multi-Agent Research Protocol
 
-**pnp detects tampering and damage.** Every encryption also gets a one-time MAC, keyed by 32 more hardware-random
-bytes kept in the key. A forger's chance is at most (L + 1) / (2^127 − 1) per attempt, L being the file's length
-in 8-byte blocks (about 2^-90 for a 1 TiB file), whatever their computing power (HMAC or a hash couldn't promise
-that if P = NP). If the `.pnp` file, or the key, has been changed or damaged by even one bit,
-decrypting fails and writes nothing. Files made by pnp 0.1.0-alpha.2 or older have no such check; pnp still
-decrypts them and says so.
+```mermaid
+sequenceDiagram
+    participant O as Orchestrator
+    participant A as Research Agent
+    participant B as Collaborator
+    participant R as Adversary
+    participant V as Verifier
+    participant K as Knowledge Base
 
-## Keeping your keys
-
-A one-time pad moves the whole problem of secrecy onto the key: the ciphertext is safe anywhere, the key has to
-be guarded.
-
-**The weakest link in pnp is how well you physically store your keys.** The mathematics can't be broken: no
-computer, new algorithm or proof that P = NP will ever read a pnp file without its key. So nobody serious will
-try. They'll go after the key instead: a USB stick left in a laptop bag, a key copied to a cloud folder or
-emailed "just this once", a backup drive in an unlocked drawer, an old stick thrown away without being destroyed.
-In practice, your files are exactly as safe as the place your keys are kept, and no more. Everything else pnp does
-(hardware randomness, health tests, the integrity check, shares, `--protect`) is there so that this is the only
-thing left to get right.
-
-[docs/code-cylinder.md](docs/code-cylinder.md) walks through setting up an encrypted key drive to carry. Some
-rules:
-
-- **Guard keys physically first, and treat encryption as a second lock.** An encrypted drive, a password manager
-  or a cloud account is only as strong as the very ciphers P = NP would break, and so is pnp's own `--protect`. A
-  drive in your pocket, a safe or a bank deposit box doesn't depend on any of that.
-- **Encrypt the key drive anyway** (LUKS2, or a VeraCrypt volume). It's computationally secure only, but it means
-  a lost or stolen drive gives no usable keys to anyone short of a state: they'd have to copy the whole drive and
-  then crack its passphrase. It adds to physical custody, never replaces it, and while the drive is unlocked it
-  protects nothing.
-- **Keep the ciphertext anywhere and the key offline.** Never store a key with its ciphertext, in cloud storage,
-  or in email.
-- **Keep keys off the computer's SSD.** A deleted file on an SSD may stay recoverable, because the drive moves data
-  around internally and can't be relied on to overwrite it. Write the key straight to removable media with
-  `--key-out`, so it never touches the internal disk:
-
-  ```
-  pnp --key-out /media/$USER/KEYS photo.jpg
-  ```
-
-- **Keep two or more copies of a key in different places**, and for long-term archives on more than one kind of
-  storage (USB sticks, SD cards, optical discs), since all of them fail eventually. Keep a checksum list
-  (`sha256sum *.key > SHA256SUMS`) beside each copy and check it now and then (`sha256sum -c SHA256SUMS`) to catch
-  corruption early.
-- **Or split the key into shares**, so that no single place holds it. `--shares N` writes `N` share files: each
-  one alone, or any `N`−1 together, is just random noise, and all `N` are needed to decrypt. Like the pad itself,
-  this holds against any amount of computing power, as long as the shares' bytes are truly random. Put each share in a different place, for example:
-
-  ```
-  pnp --shares 2 --key-out /media/$USER/STICK1 --key-out /media/$USER/STICK2 photo.jpg
-  pnp -d -k /media/$USER/STICK1/photo.jpg.pnp.key.1 -k /media/$USER/STICK2/photo.jpg.pnp.key.2 photo.jpg.pnp
-  ```
-
-  Losing any one share loses the file, so back up each share as you would a key.
-- **Optionally, lock the key with a passphrase too** (`--protect`, below). It doesn't replace any of the rules
-  above: it only slows down someone who already has your key file.
-- **Destroying every copy of a key makes the file unreadable for good**, which can be what you want. Remember that
-  overwriting may not destroy data on SSDs and flash media: physically destroy the medium if it matters.
-
-## Locking a key with a passphrase
-
-`--protect` encrypts the key file (or each share) under a passphrase, so a stolen key alone isn't enough:
-
-```
-pnp --gen-passphrase                    # e.g. "wizard foothold applied provoke hatred whoever attendant"
-pnp --protect photo.jpg                 # asks for the passphrase twice
-pnp -d photo.jpg.pnp                    # asks for it once
+    O->>A: Assign research objective
+    A->>A: Generate hypothesis
+    A->>B: Share candidate approach
+    B->>B: Independently investigate
+    B->>A: Return findings
+    A->>R: Submit candidate argument
+    R->>R: Attempt falsification
+    R->>V: Submit surviving candidate
+    V->>V: Independently verify
+    V->>K: Archive validated evidence
+    K->>O: Update research state
 ```
 
-**This is not part of pnp's P = NP guarantee.** It uses ordinary, computationally secure cryptography: the
-passphrase goes through two memory-hard password hashes one after the other (Balloon, then Argon2id), and the
-result encrypts the key with ChaCha20. Its job is to make guessing expensive: each guess costs about a gigabyte of
-memory and several seconds, so trying passphrases by the million on graphics cards isn't practical. That's a real
-obstacle for a thief or a casual attacker, and none at all for someone who can break these algorithms. If they
-did, they'd be left holding the plain key, exactly as without `--protect`: the one-time pad inside is unchanged.
+### Research Lifecycle
 
-**Who it stops: common criminals, not the Galactic Federation.** With a generated passphrase, and the key on an
-encrypted drive ([docs/code-cylinder.md](docs/code-cylinder.md)), a stolen key is worthless to a thief: today
-nobody, states included, can guess a 7-word passphrase at a gigabyte per guess. But if P = NP comes with a
-practical algorithm, the attacker doesn't even need the passphrase. With the ciphertext as well as the locked key,
-they can search for the 256-bit ChaCha20 key directly, and checking a guess there costs one ChaCha20 block, with
-no memory-hard hashing in it, whatever `--kdf-memory` was. How long that takes depends only on how good their
-algorithm is: a criminal with one GPU rack is still kept out unless it's very good, a state with thousands of racks
-isn't. [How long would a top GPU rack take?](https://pnp.regulusarms.com/p-np.html) What keeps a state out, P = NP
-or not, is the same as without `--protect`: the key out of their reach, or split into shares kept in different
-places (`--shares`, which works with `--protect`).
+1. Discovery.
+2. Hypothesis generation.
+3. Parallel investigation.
+4. Collaborative reasoning.
+5. Adversarial testing.
+6. Independent verification.
+7. Knowledge archival.
+8. Iterative refinement.
 
-- **The passphrase is what matters most.** Hashing slows each guess, but a short or common passphrase is still
-  found quickly. `--gen-passphrase` picks words from the [EFF's list of 7776](https://www.eff.org/dice) with the
-  same hardware randomness as the pad: 7 words is about 90 bits, far beyond guessing. Write it down and keep it
-  apart from the key. Want more? `--gen-passphrase=10` is about 128 bits, and the most, 20 words, is about 256
-  bits: as strong as the ChaCha20 key the lock ends in, so more words would add nothing. The interactive mode
-  lets you choose the number too. Past 7 words the gain is on paper only: a phrase too long to remember gets
-  written down, and is then only as safe as that paper.
-- **Forget the passphrase and the file is gone**, just as if the key were lost.
-- **Decrypting needs the memory too**: 1 GiB by default. pnp checks there's enough free memory before it starts,
-  and stops with a message if not. On a smaller machine, choose less when encrypting (`--kdf-memory 256`), which
-  makes each guess cheaper as well.
-- **More memory makes each guess costlier still.** `--kdf-memory 51200` (50 GiB) costs an attacker about 2,500
-  times more per guess than the default, and pnp uses every CPU core for it: on a 32-core machine it takes about
-  30 seconds. But every computer you'll ever decrypt on needs 50 GiB free, or the file can't be opened there. A
-  longer passphrase is the cheaper gain: each extra `--gen-passphrase` word multiplies the guessing work by
-  7776, at no cost to you.
-- pnp still checks the key belongs to the file before asking for the passphrase, and says "wrong passphrase" at
-  once instead of after decrypting. Changes to a locked key are caught by the integrity check, as for any key.
+---
 
-## Building from source
+# 🔬 Research Engines
 
-pnp is plain C using only the standard C library. It builds on any Debian, Ubuntu or Mint system:
+## 1. SAT Exploration Engine
 
+Investigates Boolean satisfiability and the structure of computationally difficult instances.
+
+Research directions:
+
+- 3-SAT instance generation.
+- Clause interaction analysis.
+- Variable dependency graphs.
+- SAT solver experimentation.
+- Resolution proof analysis.
+- Search-space exploration.
+
+## 2. Algorithm Discovery Engine
+
+Searches for novel approaches to computational problems.
+
+Research directions:
+
+- Polynomial-time algorithm candidates.
+- Search-space optimization.
+- Structural shortcuts.
+- Dynamic programming.
+- Graph-based algorithms.
+- Randomized algorithm analysis.
+
+## 3. Reduction Discovery Engine
+
+Investigates polynomial-time transformations.
+
+A polynomial-time reduction is represented by:
+
+<p align="center"><b>A ≤p B</b></p>
+
+Agents explore reduction constructions, correctness, complexity preservation, and relationships between NP-complete problems.
+
+## 4. Circuit Complexity Engine
+
+Investigates computational circuit models.
+
+Research directions:
+
+- Circuit size.
+- Circuit depth.
+- Boolean functions.
+- Uniformity.
+- Non-uniform complexity.
+- Lower-bound techniques.
+
+## 5. Proof Discovery Engine
+
+Attempts to convert mathematical hypotheses into rigorous proof candidates.
+
+Potential integrations:
+
+- Lean 4.
+- Coq.
+- Isabelle.
+- Z3.
+- SMT solvers.
+- Symbolic mathematics.
+
+---
+
+# 🧩 Knowledge Graph
+
+```mermaid
+graph TD
+    P["P = NP Research Objective"]
+
+    P --> SAT["SAT Complexity"]
+    P --> CC["Circuit Complexity"]
+    P --> PC["Proof Complexity"]
+    P --> AL["Algorithm Discovery"]
+
+    SAT --> S["3-SAT"]
+    SAT --> C["SAT Solvers"]
+
+    CC --> CS["Circuit Size"]
+    CC --> CD["Circuit Depth"]
+
+    PC --> PR["Proof Systems"]
+    PC --> FV["Formal Verification"]
+
+    AL --> PA["Polynomial Algorithms"]
+
+    S --> E["Experimental Evidence"]
+    CS --> E
+    PR --> E
+    PA --> E
+
+    E --> H["New Hypotheses"]
+    H --> P
 ```
-sudo apt install build-essential
-make                    # builds build/pnp
-make test               # runs the tests
-sudo make install       # installs to /usr/local (PREFIX=... to change)
-sudo make install-udev  # the udev rule and pnp group, so pnp can read /dev/hwrng
-make deb                # builds a .deb in build/ (needs dpkg-dev); reproducible: docs/reproducible.md
-```
 
-For development: `make sanitize` runs the tests under AddressSanitizer and UndefinedBehaviorSanitizer,
-`make analyze` runs gcc's `-fanalyzer`, cppcheck and clang's scan-build, and `make fuzz-run` fuzzes every parser of
-untrusted input (needs clang). CI runs all of them.
+Knowledge graph capabilities:
 
-## Disclaimer: if P = NP, build from source
+- Hypothesis-to-evidence relationships.
+- Cross-agent discovery attribution.
+- Mathematical dependency tracking.
+- Contradiction detection.
+- Reproducible experiments.
+- Versioned proof candidates.
+- Research lineage.
 
-pnp's encryption doesn't depend on P ≠ NP. **The way you get pnp does.**
+---
 
-The apt repository is signed with an RSA key, and GitHub's HTTPS and git's commit hashes rely on problems being
-hard to compute. If P = NP is proven *with a practical algorithm*, all of these could be forged. An attacker could
-then hand you a fake pnp package with a valid signature, and apt would install it.
+# 🧪 Experimental Research Environment
 
-Today, no digital signature scheme is known to stay secure if P = NP: they all rest on some problem being hard,
-which a practical P = NP algorithm could solve. Until a P = NP-resistant way to sign and deliver software exists,
-building from source is the safest way to get pnp:
-
-1. Get the source from more than one place, and check the copies match.
-2. **Read it before you build it.** pnp is deliberately small, written in plain C with no libraries beyond the
-   standard C library, so the whole program can be reviewed by hand. Check above all how the key is generated
-   (only hardware random sources) and that nothing is sent over the network. Two parts rely on problems being
-   hard, and neither touches a Native one-time pad: the optional passphrase lock (`--protect`: src/protect.c,
-   kdf.c, blake2b.c, chacha20.c), which only ever adds to the pad's protection, and PNP Remote (src/remote.c,
-   rcli.c, keccak.c, slhdsa.c, frodo.c, mlkem.c, mceliece.c), a separate mode with its own file types. The
-   interactive mode (src/tui.c) is the largest file but never touches key bytes: it only reads file headers to
-   match files with keys and bundles, then calls the same functions as the command line.
-3. Build it yourself with your distribution's own compiler (`make`, then `sudo make install`).
-
-The installed apt package is fine for everyday use as long as P ≠ NP, or as long as no practical algorithm exists.
-**Files you encrypted with an honest copy of pnp stay safe either way**: a one-time pad can't be broken by any
-amount of computing power.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-
-## Documentation
-
-| Document | What's in it |
+| Experiment | Objective |
 |---|---|
-| [docs/workflow.md](docs/workflow.md) | What to use when, and why: every feature as a short story, from encrypting a file to the meeting, kill cards and PNP Remote |
-| [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
-| [docs/group.md](docs/group.md) | Pairs and groups: seals, signatures and messages for people who meet in person, the meeting, kill notices, limits |
-| [docs/remote.md](docs/remote.md) | PNP Remote, for people who can't meet: the computational mode, its three worlds, identities, bundles and packages |
-| [docs/research.md](docs/research.md) | Every paper and standard pnp relies on, and exactly what was taken from each |
-| [docs/code-cylinder.md](docs/code-cylinder.md) | Setting up an encrypted key drive (an external hard disk) to carry with you, and why pnp relies on physical security |
-| [docs/format.md](docs/format.md) | The file formats (containers, ranges and keys, format 002, key shares, keys locked with a passphrase, PNP Remote's files), and how to decrypt without pnp |
-| [docs/threat-model.md](docs/threat-model.md) | Who pnp defends against, who it can't, and every assumption the guarantee rests on |
-| [docs/recovery.md](docs/recovery.md) | What an interrupted run can leave behind, and how to recover |
-| [docs/reproducible.md](docs/reproducible.md) | Rebuilding a published package bit for bit, and checking the signed checksums |
-| [docs/constant-time.md](docs/constant-time.md) | Which code runs on secrets, and why its timing doesn't depend on them |
-| [docs/entropy.md](docs/entropy.md) | NIST SP 800-90B measurements of real hardware sources, and how to measure yours |
-| [SECURITY.md](SECURITY.md) | Reporting a vulnerability privately, and what happens next |
-| [man/pnp.1](man/pnp.1) | The manual page (`man pnp` once installed) |
-| [TODO.md](TODO.md) | Planned work |
-| [LICENSE](LICENSE) | The MIT license |
-| [pnp.regulusarms.com](https://pnp.regulusarms.com) | The install page and apt repository |
+| SAT-001 | Generate random 3-SAT instances |
+| SAT-002 | Compare solver performance |
+| SAT-003 | Investigate clause-to-variable ratios |
+| CIR-001 | Generate restricted Boolean circuits |
+| CIR-002 | Explore circuit size and depth |
+| RED-001 | Validate polynomial-time reductions |
+| PROOF-001 | Generate proof candidates |
+| ADV-001 | Attack proposed hypotheses |
+| META-001 | Analyze proof-system limitations |
+
+### Example Experiment Record
+
+```json
+{
+  "experiment_id": "SAT-001",
+  "universe": "PNPVerse",
+  "research_domain": "Boolean Satisfiability",
+  "agent": "SAT-Explorer-07",
+  "objective": "Analyze structured 3-SAT instances",
+  "methodology": "Controlled computational experiment",
+  "input_parameters": {
+    "variables": 100,
+    "clauses": 430,
+    "clause_width": 3
+  },
+  "result": "Pending independent verification",
+  "evidence": [],
+  "reproducibility": "Required",
+  "research_status": "EXPERIMENTAL"
+}
+```
+
+---
+
+# 📊 Research Intelligence
+
+PNPVerse measures research quality rather than simply counting generated messages.
+
+| Metric | Description |
+|---|---|
+| Hypothesis Count | Distinct research hypotheses |
+| Verification Rate | Independently verified claims |
+| Reproducibility | Successfully replicated experiments |
+| Counterexamples | Invalid hypotheses exposed |
+| Proof Completion | Completed formal proof artifacts |
+| Research Coverage | Investigated mathematical domains |
+| Collaboration | Cross-agent research interactions |
+| Novelty | Estimated distinctness of contributions |
+
+### Research Status
+
+- 🟢 VERIFIED
+- 🔵 REPRODUCED
+- 🟡 HYPOTHESIS
+- 🟠 UNDER REVIEW
+- 🔴 REJECTED
+- ⚪ EXPLORATORY
+
+---
+
+# 🛡️ Mathematical Integrity
+
+PNPVerse operates under one fundamental principle:
+
+**No agent can declare P = NP proven simply because an AI generated a convincing argument.**
+
+Verification requirements:
+
+1. Every proposed theorem must contain explicit assumptions.
+2. Every proof must contain a logically complete argument.
+3. Every algorithm must have a justified complexity analysis.
+4. Every experiment must be reproducible.
+5. Every claimed counterexample must be checked.
+6. Major discoveries require independent review.
+7. Formal verification should be used wherever practical.
+
+### Known Theoretical Barriers
+
+Research must account for established limitations in complexity theory:
+
+- Relativization.
+- Natural Proofs.
+- Algebrization.
+
+These barriers illustrate why many apparently promising approaches are insufficient to establish the desired mathematical result.
+
+---
+
+# 🏗️ Technology Stack
+
+| Layer | Suggested Technology |
+|---|---|
+| Agent Intelligence | LLM APIs / Open-Weight Models |
+| Agent Runtime | Python / AsyncIO |
+| Orchestration | Custom Multi-Agent Scheduler |
+| Research Framework | LangGraph |
+| Mathematical Computation | SymPy |
+| SAT Solving | PySAT / MiniSat |
+| Formal Verification | Lean 4 / Coq |
+| Symbolic Reasoning | Z3 / SMT |
+| Distributed Execution | Ray |
+| Persistence | PostgreSQL |
+| Vector Retrieval | pgvector |
+| Knowledge Graph | Neo4j |
+| Messaging | Redis / NATS |
+| API | FastAPI |
+| Frontend | Next.js / React |
+| Visualization | D3.js |
+| Deployment | Docker |
+
+---
+
+# 🧠 Repository Architecture
+
+```text
+PNPVerse/
+│
+├── README.md
+├── LICENSE
+├── pyproject.toml
+├── .env.example
+│
+├── universe/
+│   ├── orchestrator.py
+│   ├── scheduler.py
+│   ├── agent_registry.py
+│   ├── research_state.py
+│   └── universe_config.py
+│
+├── agents/
+│   ├── base_agent.py
+│   ├── theoretical/
+│   ├── algorithm/
+│   ├── sat_explorer/
+│   ├── circuit/
+│   ├── proof_engineer/
+│   ├── adversarial/
+│   ├── verifier/
+│   └── orchestrator/
+│
+├── engines/
+│   ├── sat_engine/
+│   ├── complexity_engine/
+│   ├── reduction_engine/
+│   ├── circuit_engine/
+│   └── proof_engine/
+│
+├── research/
+│   ├── hypotheses/
+│   ├── experiments/
+│   ├── discoveries/
+│   ├── counterexamples/
+│   └── literature/
+│
+├── verification/
+│   ├── proof_checker.py
+│   ├── experiment_validator.py
+│   ├── reduction_validator.py
+│   └── integrity_checks.py
+│
+├── knowledge/
+│   ├── graph.py
+│   ├── memory.py
+│   ├── embeddings.py
+│   └── research_index.py
+│
+├── communication/
+│   ├── message_bus.py
+│   ├── agent_protocol.py
+│   └── debate.py
+│
+├── api/
+│   ├── main.py
+│   ├── routes/
+│   └── schemas/
+│
+├── dashboard/
+│   ├── frontend/
+│   └── visualizations/
+│
+├── tests/
+│   ├── test_agents.py
+│   ├── test_sat_engine.py
+│   ├── test_verification.py
+│   └── test_orchestrator.py
+│
+└── docs/
+    ├── ARCHITECTURE.md
+    ├── RESEARCH_PROTOCOL.md
+    ├── AGENT_DESIGN.md
+    └── MATHEMATICAL_FOUNDATIONS.md
+```
+
+---
+
+# 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.11+
+- Git
+- An LLM provider API key, if using hosted models
+- Docker (optional)
+- Lean 4 (optional)
+
+### Clone
+
+```bash
+git clone https://github.com/YOUR_USERNAME/PNPVerse.git
+cd PNPVerse
+```
+
+### Virtual Environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -e .
+```
+
+### Configure
+
+```bash
+cp .env.example .env
+```
+
+Add your provider credentials and configuration.
+
+### Launch
+
+```bash
+python -m universe.orchestrator
+```
+
+*These commands describe a proposed project workflow and should be adapted to the actual implementation.*
+
+---
+
+# 🔭 Roadmap
+
+| Phase | Objective | Status |
+|---|---|---|
+| 01 | Define PNPVerse architecture | 🔄 |
+| 02 | Develop autonomous agent infrastructure | 🔄 |
+| 03 | Implement specialized research agents | 🔄 |
+| 04 | Build multi-agent communication | 🔄 |
+| 05 | Introduce SAT and complexity engines | 🔄 |
+| 06 | Integrate adversarial research | 🔄 |
+| 07 | Add formal proof verification | 🔄 |
+| 08 | Construct persistent knowledge graph | 🔄 |
+| 09 | Deploy research visualization dashboard | 🔄 |
+| 10 | Scale distributed agent populations | 🔄 |
+
+---
+
+# 📚 References
+
+- [Clay Mathematics Institute — P vs NP](https://www.claymath.org/millennium/p-vs-np/)
+- [Computational Complexity: A Modern Approach](https://theory.cs.princeton.edu/complexity/)
+- [Complexity Zoo](https://complexityzoo.net/)
+- [SAT Competition](https://satcompetition.github.io/)
+- [Lean Theorem Prover](https://lean-lang.org/)
+- [Z3 Theorem Prover](https://github.com/Z3Prover/z3)
+- [PySAT](https://github.com/pysathq/pysat)
+
+---
+
+# 🤝 Contributing
+
+PNPVerse welcomes contributions across:
+
+- Multi-agent systems.
+- Computational complexity.
+- Automated theorem proving.
+- SAT and SMT solving.
+- Algorithm engineering.
+- Formal verification.
+- Distributed systems.
+- Mathematical visualization.
+
+Contributions should prioritize reproducibility, rigorous reasoning, transparent methodology, and independently verifiable results.
+
+---
+
+# ⚖️ Disclaimer
+
+PNPVerse is an experimental AI-assisted mathematical research universe.
+
+Its objective is to investigate approaches toward establishing P = NP. It does not claim that P = NP has been proven or that its agent population has established a new complexity-theoretic result.
+
+All mathematical claims must be evaluated according to established standards of mathematical proof.
+
+---
+
+<p align="center">
+  <a href="https://pnpverse.online">
+    <img src="https://img.shields.io/badge/ENTER_THE_UNIVERSE-pnpverse.online-00D4FF?style=for-the-badge" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/THINK-EXPLORE-7B2CFF?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/CHALLENGE-EVERYTHING-FF4D9D?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/VERIFY-EVERYTHING-00C853?style=for-the-badge" />
+</p>
+
+<h1 align="center">🌌 PNPVerse</h1>
+
+<h3 align="center">12,408 Agents. One Objective. P = NP.</h3>
+
+<p align="center">
+  <a href="https://pnpverse.online">https://pnpverse.online</a>
+</p>
